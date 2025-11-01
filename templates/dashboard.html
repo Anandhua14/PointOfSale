@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-xl font-semibold">Active Orders</h2>
+  <a href="/" class="text-sm text-sky-700 hover:underline">Back to Floor</a>
+  </div>
+
+<div class="bg-white rounded shadow">
+  <div class="grid grid-cols-4 gap-2 p-3 text-sm font-semibold border-b">
+    <div>Order #</div>
+    <div>Table</div>
+    <div>Items</div>
+    <div>Total</div>
+  </div>
+  {% for o in active_orders %}
+  <div class="grid grid-cols-4 gap-2 p-3 items-center border-b">
+    <div><a class="text-sky-700 hover:underline" href="/orders/{{ o.id }}/">#{{ o.id }}</a></div>
+    <div>{{ o.table.number }}</div>
+    <div>{{ o.items.count }}</div>
+    <div>₹ {{ o.total }}</div>
+  </div>
+  {% empty %}
+  <div class="p-4 text-gray-600">No active orders.</div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+

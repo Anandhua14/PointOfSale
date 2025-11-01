@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #f8fafc;
+    color: #333;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #2e86de;
+  }
+
+  table {
+    width: 95%;
+    margin: 0 auto 40px;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  thead {
+    background: linear-gradient(135deg, #2e86de, #54a0ff);
+    color: #fff;
+  }
+
+  th, td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  th {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  tbody tr:hover {
+    background-color: #f1f8ff;
+    transition: background 0.3s;
+  }
+
+  a.print-btn {
+    background: #2e86de;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  a.print-btn:hover {
+    background: #1b5f9e;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+
+  .empty {
+    text-align: center;
+    font-size: 16px;
+    color: #777;
+    padding: 25px 0;
+  }
+
+  @media (max-width: 768px) {
+    table {
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px;
+    }
+  }
+</style>
+
+<h2>🧾 Completed Bills</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Table</th>
+      <th>Total</th>
+      <th>Payment</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in bills %}
+      <tr>
+        <td>#{{ order.id }}</td>
+        <td>Table {{ order.table.number }}</td>
+        <td><strong>₹{{ order.total }}</strong></td>
+        <td>{{ order.payment.get_payment_method_display }}</td>
+        <td>{{ order.payment.paid_at|date:"d M Y, h:i A" }}</td>
+        <td>
+          <a href="{% url 'print_bill' order.id %}" target="_blank" class="print-btn">🖨️ Print</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" class="empty">No completed bills yet.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

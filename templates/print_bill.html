@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill #{{ order.id }}</title>
+    <style>
+        :root {
+            --accent: #2e86de;
+            --text: #333;
+            --border: #ddd;
+        }
+
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            color: var(--text);
+            max-width: 750px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: var(--accent);
+        }
+
+        header p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        .bill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border-bottom: 1px solid var(--border);
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f9fafc;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #fdfdfd;
+        }
+
+        tfoot td {
+            font-weight: 600;
+            border-top: 2px solid var(--border);
+        }
+
+        tfoot tr td:last-child {
+            text-align: right;
+        }
+
+        .total-row td {
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        button, a.button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        button:hover, a.button:hover {
+            background: #1b5f9e;
+        }
+
+        @media print {
+            body {
+                box-shadow: none;
+                margin: 0;
+                padding: 0 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Invoice</h1>
+    </header>
+
+    <h2>Customer Bill</h2>
+    <div class="bill-info">
+        <div>
+            <strong>Order #:</strong> {{ order.id }}<br>
+            <strong>Table:</strong> {{ order.table.number }}
+        </div>
+        <div>
+            <strong>Date:</strong> {{ payment.paid_at|date:"d M Y, h:i A" }}<br>
+            <strong>Method:</strong> {{ payment.get_payment_method_display }}
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:50%">Item</th>
+                <th style="width:15%">Qty</th>
+                <th style="width:15%">Price</th>
+                <th style="width:20%; text-align:right;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.menu_item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td style="text-align:right;">₹{{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><td colspan="3">Subtotal</td><td style="text-align:right;">₹{{ subtotal }}</td></tr>
+            <tr><td colspan="3">Tax (5%)</td><td style="text-align:right;">₹{{ tax }}</td></tr>
+            <tr class="total-row"><td colspan="3">Total</td><td style="text-align:right;">₹{{ total }}</td></tr>
+        </tfoot>
+    </table>
+
+    <div class="footer">
+        <p>Thank you for dining with us!</p>
+        <p>Visit again ❤️</p>
+        <div class="no-print">
+            <button onclick="window.print()">🖨️ Print Bill</button>
+            <a href="{% url 'floor_plan' %}" class="button">← Back to Tables</a>
+        </div>
+    </div>
+</body>
+</html>

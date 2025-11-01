@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Floor Plan{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-xl font-semibold">Tables</h2>
+  <a href="/dashboard/" class="text-sm text-sky-700 hover:underline">View Dashboard</a>
+  </div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+  {% for t in tables %}
+  <div class="p-4 rounded shadow {% if t.status == 'available' %}bg-green-200{% else %}bg-red-200{% endif %}">
+    <div class="text-lg font-semibold">Table {{ t.number }}</div>
+    <div class="text-sm mb-3">Status: <span class="font-medium">{{ t.status|title }}</span></div>
+    {% if t.status == 'available' %}
+      <a href="/tables/{{ t.id }}/order/" class="inline-block px-3 py-1 bg-sky-600 text-white text-sm rounded">New Order</a>
+    {% else %}
+      {% with order=t.orders.last %}
+        {% if order and order.status == 'active' %}
+          <a href="/orders/{{ order.id }}/" class="inline-block px-3 py-1 bg-amber-600 text-white text-sm rounded">View Order</a>
+          <a href="/orders/{{ order.id }}/bill/" class="inline-block px-3 py-1 bg-emerald-600 text-white text-sm rounded ml-2">Bill</a>
+        {% else %}
+          <span class="text-xs text-gray-600">No active order</span>
+        {% endif %}
+      {% endwith %}
+    {% endif %}
+  </div>
+  {% empty %}
+  <div>No tables yet. Add via Admin.</div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
